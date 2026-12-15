@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+build/
+*.dll
+*.exe
+*.pdb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment files (never commit real secrets)
+.env
+.env.local
+.env.*.local
+
+# Docker
+.docker/
+
+# Terraform
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/.terraform.lock.hcl
+
+# Logs
+*.log
+logs/
+
+# Test coverage
+coverage/
+**/TestResults/
+
+# Azure
+.azure/
+
+# Temporary files
+tmp/
+temp/
+*.tmp

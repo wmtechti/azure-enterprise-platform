@@ -1,0 +1,60 @@
+# PENDENCIAS.md — Fase 1: Azure Enterprise Platform
+
+Checklist das sub-atividades da Fase 1. Atualizar a cada sub-atividade concluída.
+
+## Sub-atividades
+
+- [x] **Sub-atividade 1 — Scaffold & Governança** (EM ANDAMENTO)
+  - [x] `.gitignore`
+  - [x] `.env.example`
+  - [x] `AUTORIA_IA.md` (registrando `claude-nemotron` via OmniRoute + orquestração Antigravity)
+  - [x] `PENDENCIAS.md`
+  - [x] `DIARIO_DESENVOLVIMENTO.md`
+  - [ ] Commit + push `main`
+
+- [ ] **Sub-atividade 2 — Backend .NET 8 + xUnit**
+  - [ ] API Service Desk / Gestão de Chamados em `backend/`
+  - [ ] .NET 8 Web API, EF Core + Npgsql PostgreSQL
+  - [ ] Swagger/OpenAPI
+  - [ ] JWT Authentication
+  - [ ] CRUD Chamados + Histórico + Anexos (abstraídos)
+  - [ ] Endpoint `/health` testando DB
+  - [ ] Projeto de testes `xUnit`
+  - [ ] Validar `dotnet test` via container `mcr.microsoft.com/dotnet/sdk:8.0`
+  - [ ] Atualizar `PENDENCIAS.md` + `DIARIO_DESENVOLVIMENTO.md` + commit + push
+
+- [ ] **Sub-atividade 3 — Frontend React + Docker Compose**
+  - [ ] `frontend/` (React + Vite + TypeScript)
+  - [ ] `backend/Dockerfile` (multi-stage)
+  - [ ] `frontend/Dockerfile` (multi-stage)
+  - [ ] `docker-compose.yml` com PostgreSQL
+  - [ ] Subir `docker compose up --build -d`
+  - [ ] Testar `/health` (`200 OK`)
+  - [ ] `docker compose down`
+  - [ ] Atualizar `PENDENCIAS.md` + `DIARIO_DESENVOLVIMENTO.md` + commit + push
+
+- [ ] **Sub-atividade 4 — Terraform Azure em `infra/terraform/`**
+  - [ ] `azurerm_resource_group`
+  - [ ] `azurerm_container_registry`
+  - [ ] `azurerm_service_plan`
+  - [ ] `azurerm_linux_web_app`
+  - [ ] `azurerm_key_vault`
+  - [ ] `azurerm_storage_account`
+  - [ ] `azurerm_application_insights` + Log Analytics
+  - [ ] Variável `enable_managed_db` (padrão `false`, usando `external_database_url` via Key Vault)
+  - [ ] Quando `true`, criar `azurerm_postgresql_flexible_server`
+  - [ ] Validar `terraform fmt -check` e `terraform validate` via container `hashicorp/terraform:1.9`
+  - [ ] Atualizar `PENDENCIAS.md` + `DIARIO_DESENVOLVIMENTO.md` + commit + push
+
+- [ ] **Sub-atividade 5 — GitHub Actions + README.md**
+  - [ ] `.github/workflows/ci.yml`
+  - [ ] `.github/workflows/infra-apply.yml`
+  - [ ] `.github/workflows/infra-destroy.yml`
+  - [ ] `.github/workflows/deploy.yml`
+  - [ ] `README.md` completo (Escopo e Contexto, diagrama Mermaid, instruções locais, lista exata dos GitHub Secrets)
+  - [ ] Commit + push `main` e verificar `gh run list` do `ci.yml`
+
+---
+
+## Próxima ação
+Finalizar Sub-atividade 1: commit + push `main`
