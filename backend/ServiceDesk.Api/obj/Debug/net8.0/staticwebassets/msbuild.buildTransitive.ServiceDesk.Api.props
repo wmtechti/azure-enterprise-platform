@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="../buildMultiTargeting/ServiceDesk.Api.props" />
-</Project>
