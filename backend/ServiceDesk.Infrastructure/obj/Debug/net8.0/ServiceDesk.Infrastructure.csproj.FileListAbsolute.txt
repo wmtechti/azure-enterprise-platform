@@ -1,0 +1,15 @@
+/src/ServiceDesk.Infrastructure/obj/Debug/net8.0/ServiceDesk.Infrastructure.csproj.AssemblyReference.cache
+/src/ServiceDesk.Infrastructure/obj/Debug/net8.0/ServiceDesk.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+/src/ServiceDesk.Infrastructure/obj/Debug/net8.0/ServiceDesk.Infrastructure.AssemblyInfoInputs.cache
+/src/ServiceDesk.Infrastructure/obj/Debug/net8.0/ServiceDesk.Infrastructure.AssemblyInfo.cs
+/src/ServiceDesk.Infrastructure/obj/Debug/net8.0/ServiceDesk.Infrastructure.csproj.CoreCompileInputs.cache
+/src/ServiceDesk.Infrastructure/bin/Debug/net8.0/ServiceDesk.Infrastructure.deps.json
+/src/ServiceDesk.Infrastructure/bin/Debug/net8.0/ServiceDesk.Infrastructure.dll
+/src/ServiceDesk.Infrastructure/bin/Debug/net8.0/ServiceDesk.Infrastructure.pdb
+/src/ServiceDesk.Infrastructure/bin/Debug/net8.0/ServiceDesk.Core.dll
+/src/ServiceDesk.Infrastructure/bin/Debug/net8.0/ServiceDesk.Core.pdb
+/src/ServiceDesk.Infrastructure/obj/Debug/net8.0/ServiceD.01D08099.Up2Date
+/src/ServiceDesk.Infrastructure/obj/Debug/net8.0/ServiceDesk.Infrastructure.dll
+/src/ServiceDesk.Infrastructure/obj/Debug/net8.0/refint/ServiceDesk.Infrastructure.dll
+/src/ServiceDesk.Infrastructure/obj/Debug/net8.0/ServiceDesk.Infrastructure.pdb
+/src/ServiceDesk.Infrastructure/obj/Debug/net8.0/ref/ServiceDesk.Infrastructure.dll

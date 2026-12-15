@@ -14,3 +14,24 @@
 **Decisões:** Estrutura baseada nas regras do portfólio (DIARIO-CONVENTION.md, STATUS.md, VPS-OVERVIEW.md). Repositório público desde o início — zero segredos no código, apenas `.env.example` e GitHub Secrets.
 
 **Próximo passo:** Commit + push `main` para concluir Sub-atividade 1 e iniciar Sub-atividade 2 (Backend .NET 8 + xUnit).
+
+---
+
+## 2026-12-15 — Sub-atividade 2: Backend .NET 8 + xUnit Concluída
+
+**Contexto:** Criação da API Service Desk / Gestão de Chamados em `backend/` usando .NET 8 Web API.
+
+**O que foi feito:**
+- **Estrutura do projeto:** Solution com 4 projetos (ServiceDesk.Api, ServiceDesk.Core, ServiceDesk.Infrastructure, ServiceDesk.Tests)
+- **ServiceDesk.Core:** Entidades (Ticket, TicketHistory, TicketAttachment, User), Enums (TicketStatus, TicketPriority), Interfaces de repositório, DTOs
+- **ServiceDesk.Infrastructure:** EF Core DbContext com PostgreSQL (Npgsql), Repositórios, Serviços (JWT Token, Password Hasher, Ticket Service, Auth Service)
+- **ServiceDesk.Api:** Controllers (AuthController, TicketsController), Program.cs com Swagger, JWT Auth, Health Checks, DI
+- **ServiceDesk.Tests:** 15 testes xUnit com FluentAssertions (7 TicketServiceTests + 8 AuthServiceTests) — TODOS PASSANDO
+
+**Tecnologias:** .NET 8, EF Core 8.0.8, Npgsql 8.0.4, Swashbuckle 6.6.2, JWT Bearer 8.0.8, BCrypt.Net-Next 4.0.3, xUnit 2.5.3, FluentAssertions 6.12.0, EF Core InMemory para testes
+
+**Validação:** `dotnet test` executado via container `mcr.microsoft.com/dotnet/sdk:8.0` — 15 testes passando, 0 falhas.
+
+**Decisões:** Arquitetura limpa (Clean Architecture) com separação Core/Infrastructure/API. In-memory DB para testes. Seed de usuário admin padrão. Health check com NpgSql.
+
+**Próximo passo:** Iniciar Sub-atividade 3 — Frontend React + Docker Compose.

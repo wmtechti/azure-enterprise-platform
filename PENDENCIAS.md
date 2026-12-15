@@ -4,24 +4,24 @@ Checklist das sub-atividades da Fase 1. Atualizar a cada sub-atividade concluíd
 
 ## Sub-atividades
 
-- [x] **Sub-atividade 1 — Scaffold & Governança** (EM ANDAMENTO)
+- [x] **Sub-atividade 1 — Scaffold & Governança** (CONCLUÍDO)
   - [x] `.gitignore`
   - [x] `.env.example`
   - [x] `AUTORIA_IA.md` (registrando `claude-nemotron` via OmniRoute + orquestração Antigravity)
   - [x] `PENDENCIAS.md`
   - [x] `DIARIO_DESENVOLVIMENTO.md`
-  - [ ] Commit + push `main`
+  - [x] Commit + push `main`
 
-- [ ] **Sub-atividade 2 — Backend .NET 8 + xUnit**
-  - [ ] API Service Desk / Gestão de Chamados em `backend/`
-  - [ ] .NET 8 Web API, EF Core + Npgsql PostgreSQL
-  - [ ] Swagger/OpenAPI
-  - [ ] JWT Authentication
-  - [ ] CRUD Chamados + Histórico + Anexos (abstraídos)
-  - [ ] Endpoint `/health` testando DB
-  - [ ] Projeto de testes `xUnit`
-  - [ ] Validar `dotnet test` via container `mcr.microsoft.com/dotnet/sdk:8.0`
-  - [ ] Atualizar `PENDENCIAS.md` + `DIARIO_DESENVOLVIMENTO.md` + commit + push
+- [x] **Sub-atividade 2 — Backend .NET 8 + xUnit** (CONCLUÍDO)
+  - [x] API Service Desk / Gestão de Chamados em `backend/`
+  - [x] .NET 8 Web API, EF Core + Npgsql PostgreSQL
+  - [x] Swagger/OpenAPI
+  - [x] JWT Authentication
+  - [x] CRUD Chamados + Histórico + Anexos (abstraídos)
+  - [x] Endpoint `/health` testando DB
+  - [x] Projeto de testes `xUnit`
+  - [x] Validar `dotnet test` via container `mcr.microsoft.com/dotnet/sdk:8.0` (15 testes passando)
+  - [x] Atualizar `PENDENCIAS.md` + `DIARIO_DESENVOLVIMENTO.md` + commit + push
 
 - [ ] **Sub-atividade 3 — Frontend React + Docker Compose**
   - [ ] `frontend/` (React + Vite + TypeScript)
@@ -57,4 +57,4 @@ Checklist das sub-atividades da Fase 1. Atualizar a cada sub-atividade concluíd
 ---
 
 ## Próxima ação
-Finalizar Sub-atividade 1: commit + push `main`
+Iniciar Sub-atividade 3: Frontend React + Docker Compose
