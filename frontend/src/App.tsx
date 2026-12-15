@@ -40,7 +40,10 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           <footer className="app-footer">
-            <span>Service Desk — {CLOUD_PLATFORM.stackSummary}</span>
+            <span>
+              Service Desk v1.0.0 · © 2026 wmaldonado ·{' '}
+              <a href="mailto:contato@wmaldonado.com">contato@wmaldonado.com</a> · {CLOUD_PLATFORM.stackSummary}
+            </span>
             <a href={`${API_BASE}/swagger`} target="_blank" rel="noopener noreferrer">
               Swagger API ↗
             </a>
