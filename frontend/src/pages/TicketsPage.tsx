@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import TicketFormModal from '../components/TicketFormModal';
 import TicketDetailModal from '../components/TicketDetailModal';
 import { formatDate, PriorityBadge, StatusBadge } from '../components/TicketBadges';
-import { fetchTicketStats, fetchTickets, getApiErrorMessage } from '../services/api';
+import { fetchTickets, fetchTicketStats, getApiErrorMessage } from '../services/api';
 import {
   STATUS_LABELS,
   TICKET_STATUS,
   type Ticket,
   type TicketPriorityValue,
-  type TicketStatusValue,
   type TicketStats,
+  type TicketStatusValue,
 } from '../types/api';
 
 type StatusFilter = 'all' | TicketStatusValue;
@@ -26,16 +26,33 @@ const FILTERS: { value: StatusFilter; label: string }[] = [
 
 const PRIORITY_WEIGHT: Record<TicketPriorityValue, number> = { 1: 0, 2: 1, 3: 2, 4: 3 };
 
+function parseStatusParam(raw: string | null): StatusFilter {
+  if (raw === '1' || raw === '2' || raw === '3' || raw === '4') {
+    return Number(raw) as TicketStatusValue;
+  }
+  return 'all';
+}
+
 export default function TicketsPage() {
   const { user } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const statusFilter = parseStatusParam(searchParams.get('status'));
+
   const [tickets, setTickets] = useState<Ticket[]>([]);
   const [stats, setStats] = useState<TicketStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [createOpen, setCreateOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  const setStatusFilter = (next: StatusFilter) => {
+    if (next === 'all') {
+      setSearchParams({});
+    } else {
+      setSearchParams({ status: String(next) });
+    }
+  };
 
   const load = useCallback(async () => {
     setError(null);
@@ -87,19 +104,38 @@ export default function TicketsPage() {
   };
 
   const statCards = [
-    { label: 'Total de chamados', value: stats?.total ?? tickets.length, tone: 'neutral' },
-    { label: 'Abertos', value: stats?.open ?? 0, tone: 'open' },
-    { label: 'Em andamento', value: stats?.inProgress ?? 0, tone: 'progress' },
-    { label: 'Resolvidos', value: stats?.resolved ?? 0, tone: 'resolved' },
-    { label: 'Fechados', value: stats?.closed ?? 0, tone: 'closed' },
+    {
+      label: 'Total',
+      value: stats?.total ?? tickets.length,
+      foot: 'Chamados registrados',
+      stripe: 'stat-stripe-blue',
+    },
+    {
+      label: 'Abertos',
+      value: stats?.open ?? 0,
+      foot: 'Fila inicial',
+      stripe: 'stat-stripe-purple',
+    },
+    {
+      label: 'Em andamento',
+      value: stats?.inProgress ?? 0,
+      foot: 'Em atendimento',
+      stripe: 'stat-stripe-orange',
+    },
+    {
+      label: 'Resolvidos',
+      value: stats?.resolved ?? 0,
+      foot: `Fechados: ${stats?.closed ?? 0}`,
+      stripe: 'stat-stripe-accent',
+    },
   ];
 
   return (
-    <main className="page">
-      <div className="page-heading">
+    <>
+      <div className="page-header">
         <div>
-          <h1>Chamados</h1>
-          <p className="muted">
+          <h1 className="page-title">Chamados</h1>
+          <p className="page-sub">
             {user ? `Olá, ${user.fullName.split(' ')[0]} — ` : ''}
             acompanhe, filtre e atualize os chamados do Service Desk.
           </p>
@@ -109,12 +145,13 @@ export default function TicketsPage() {
         </button>
       </div>
 
-      <section className="stat-grid" aria-label="Resumo dos chamados">
+      <section className="stats" aria-label="Resumo dos chamados">
         {statCards.map((card) => (
-          <article key={card.label} className="card stat-card">
-            <span className="stat-value">{card.value}</span>
-            <span className="stat-label">{card.label}</span>
-            <span className={`stat-tone stat-tone-${card.tone}`} aria-hidden="true" />
+          <article key={card.label} className="stat-card">
+            <div className={`stat-stripe ${card.stripe}`} aria-hidden="true" />
+            <div className="stat-label">{card.label}</div>
+            <div className="stat-value">{card.value}</div>
+            <div className="stat-foot">{card.foot}</div>
           </article>
         ))}
       </section>
@@ -146,7 +183,7 @@ export default function TicketsPage() {
       {error && (
         <div className="alert alert-error" role="alert">
           <span>{error}</span>
-          <button type="button" className="btn btn-sm" onClick={() => void load()}>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => void load()}>
             Tentar novamente
           </button>
         </div>
@@ -190,7 +227,9 @@ export default function TicketsPage() {
                 <th scope="col">Prioridade</th>
                 <th scope="col">Criado</th>
                 <th scope="col">Atualizado</th>
-                <th scope="col"><span className="sr-only">Ação</span></th>
+                <th scope="col">
+                  <span className="sr-only">Ação</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -207,8 +246,12 @@ export default function TicketsPage() {
                     </button>
                     <span className="ticket-desc-preview">{ticket.description}</span>
                   </td>
-                  <td><StatusBadge status={ticket.status} /></td>
-                  <td><PriorityBadge priority={ticket.priority} /></td>
+                  <td>
+                    <StatusBadge status={ticket.status} />
+                  </td>
+                  <td>
+                    <PriorityBadge priority={ticket.priority} />
+                  </td>
                   <td className="nowrap">{formatDate(ticket.createdAt)}</td>
                   <td className="nowrap">{formatDate(ticket.updatedAt)}</td>
                   <td>
@@ -227,10 +270,9 @@ export default function TicketsPage() {
         </div>
       )}
 
-      <p className="muted small list-footnote">
-        Mostrando {filtered.length} de {tickets.length} chamado(s). Clique no título para ver detalhes,
-        alterar status/prioridade e consultar o histórico. Voltou algo errado?{' '}
-        <Link to="/">Ir para o painel</Link>
+      <p className="muted small">
+        Mostrando {filtered.length} de {tickets.length} chamado(s).{' '}
+        <Link to="/">Voltar para o painel</Link>
       </p>
 
       <TicketFormModal
@@ -245,6 +287,6 @@ export default function TicketsPage() {
         onChanged={handleChanged}
         onDeleted={handleDeleted}
       />
-    </main>
+    </>
   );
 }

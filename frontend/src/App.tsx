@@ -1,10 +1,13 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import Header from './components/Header';
+import Sidebar from './components/Sidebar';
 import DashboardPage from './pages/DashboardPage';
 import TicketsPage from './pages/TicketsPage';
 import LoginPage from './pages/LoginPage';
 import { useAuth } from './context/AuthContext';
+import { CLOUD_PLATFORM } from './config/cloud';
+import { API_BASE } from './services/api';
 import './App.css';
 
 function RequireAuth({ children }: { children: ReactNode }) {
@@ -18,24 +21,32 @@ function RequireAuth({ children }: { children: ReactNode }) {
 
 export default function App() {
   return (
-    <div className="app-shell">
+    <div className="shell">
       <Header />
-      <Routes>
-        <Route path="/" element={<DashboardPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route
-          path="/tickets"
-          element={
-            <RequireAuth>
-              <TicketsPage />
-            </RequireAuth>
-          }
-        />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-      <footer className="app-footer">
-        <span>Service Desk — Gestão de Chamados · .NET 8 + React + PostgreSQL</span>
-      </footer>
+      <div className="main">
+        <Sidebar />
+        <main className="content">
+          <Routes>
+            <Route path="/" element={<DashboardPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route
+              path="/tickets"
+              element={
+                <RequireAuth>
+                  <TicketsPage />
+                </RequireAuth>
+              }
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+          <footer className="app-footer">
+            <span>Service Desk — {CLOUD_PLATFORM.stackSummary}</span>
+            <a href={`${API_BASE}/swagger`} target="_blank" rel="noopener noreferrer">
+              Swagger API ↗
+            </a>
+          </footer>
+        </main>
+      </div>
     </div>
   );
 }

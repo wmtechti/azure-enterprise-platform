@@ -26,6 +26,13 @@ export default function LoginPage() {
     setError(null);
   };
 
+  const fillDemo = () => {
+    setMode('login');
+    setEmail('admin@servicedesk.local');
+    setPassword('Admin@123');
+    setError(null);
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -52,99 +59,107 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="page narrow-page">
-      <section className="card auth-card">
-        <h1>{mode === 'login' ? 'Entrar no Service Desk' : 'Criar sua conta'}</h1>
-        <p className="muted">
-          {mode === 'login'
-            ? 'Acesse o painel de chamados com seu e-mail e senha.'
-            : 'Preencha nome, e-mail e senha para começar a abrir chamados.'}
-        </p>
+    <div className="narrow-wrap">
+      <section className="ws-card">
+        <div className="ws-card-stripe" />
+        <div className="ws-card-body">
+          <h1 className="page-title">
+            {mode === 'login' ? 'Entrar no Service Desk' : 'Criar sua conta'}
+          </h1>
+          <p className="page-sub">
+            {mode === 'login'
+              ? 'Acesse o painel de chamados com seu e-mail e senha.'
+              : 'Preencha nome, e-mail e senha para começar a abrir chamados.'}
+          </p>
 
-        <div className="segmented" role="tablist" aria-label="Entrar ou criar conta">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'login'}
-            className={mode === 'login' ? 'is-active' : ''}
-            onClick={() => switchMode('login')}
-          >
-            Login
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'register'}
-            className={mode === 'register' ? 'is-active' : ''}
-            onClick={() => switchMode('register')}
-          >
-            Criar conta
-          </button>
-        </div>
+          <div className="segmented" role="tablist" aria-label="Entrar ou criar conta">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'login'}
+              className={mode === 'login' ? 'is-active' : ''}
+              onClick={() => switchMode('login')}
+            >
+              Login
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'register'}
+              className={mode === 'register' ? 'is-active' : ''}
+              onClick={() => switchMode('register')}
+            >
+              Criar conta
+            </button>
+          </div>
 
-        <form onSubmit={handleSubmit} noValidate={false}>
-          {mode === 'register' && (
+          <form onSubmit={handleSubmit} noValidate={false}>
+            {mode === 'register' && (
+              <div className="field">
+                <label htmlFor="auth-name">Nome completo</label>
+                <input
+                  id="auth-name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  minLength={2}
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Ex.: Maria Silva"
+                />
+              </div>
+            )}
+
             <div className="field">
-              <label htmlFor="auth-name">Nome completo</label>
+              <label htmlFor="auth-email">E-mail</label>
               <input
-                id="auth-name"
-                type="text"
-                autoComplete="name"
+                id="auth-email"
+                type="email"
+                autoComplete="email"
                 required
-                minLength={2}
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                placeholder="Ex.: Maria Silva"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="voce@empresa.com"
               />
             </div>
-          )}
 
-          <div className="field">
-            <label htmlFor="auth-email">E-mail</label>
-            <input
-              id="auth-email"
-              type="email"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="voce@empresa.com"
-            />
-          </div>
+            <div className="field">
+              <label htmlFor="auth-password">Senha</label>
+              <input
+                id="auth-password"
+                type="password"
+                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                required
+                minLength={6}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Sua senha"
+              />
+            </div>
 
-          <div className="field">
-            <label htmlFor="auth-password">Senha</label>
-            <input
-              id="auth-password"
-              type="password"
-              autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-              required
-              minLength={6}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Sua senha"
-            />
-          </div>
+            {error && (
+              <p className="alert alert-error" role="alert">
+                {error}
+              </p>
+            )}
 
-          {error && (
-            <p className="alert alert-error" role="alert">
-              {error}
+            <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>
+              {submitting ? 'Aguarde…' : mode === 'login' ? 'Entrar' : 'Criar conta e entrar'}
+            </button>
+          </form>
+
+          <details className="demo-hint">
+            <summary>Acesso rápido para demonstração</summary>
+            <p>
+              Usuário administrador já semeado no banco: <code>admin@servicedesk.local</code> · senha{' '}
+              <code>Admin@123</code>.
             </p>
-          )}
-
-          <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>
-            {submitting ? 'Aguarde…' : mode === 'login' ? 'Entrar' : 'Criar conta e entrar'}
-          </button>
-        </form>
-
-        <details className="demo-hint">
-          <summary>Acesso rápido para demonstração</summary>
-          <p>
-            Usuário administrador já semeado no banco: <code>admin@servicedesk.local</code> · senha{' '}
-            <code>Admin@123</code>. Ou crie a sua própria conta na aba “Criar conta”.
-          </p>
-        </details>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={fillDemo}>
+              Preencher credenciais demo
+            </button>
+          </details>
+        </div>
       </section>
-    </main>
+    </div>
   );
 }
