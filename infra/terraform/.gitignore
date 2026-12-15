@@ -1,0 +1,17 @@
+# Terraform local state/caches — never commit (.terraform.lock.hcl IS committed)
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Variable files may contain secrets — only the committed .example is tracked
+*.tfvars
+*.tfvars.json
+!terraform.tfvars.example
+
+# Override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json

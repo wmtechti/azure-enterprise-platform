@@ -33,18 +33,18 @@ Checklist das sub-atividades da Fase 1. Atualizar a cada sub-atividade concluíd
   - [x] `docker compose down`
   - [x] Atualizar `PENDENCIAS.md` + `DIARIO_DESENVOLVIMENTO.md` + commit + push
 
-- [ ] **Sub-atividade 4 — Terraform Azure em `infra/terraform/`**
-  - [ ] `azurerm_resource_group`
-  - [ ] `azurerm_container_registry`
-  - [ ] `azurerm_service_plan`
-  - [ ] `azurerm_linux_web_app`
-  - [ ] `azurerm_key_vault`
-  - [ ] `azurerm_storage_account`
-  - [ ] `azurerm_application_insights` + Log Analytics
-  - [ ] Variável `enable_managed_db` (padrão `false`, usando `external_database_url` via Key Vault)
-  - [ ] Quando `true`, criar `azurerm_postgresql_flexible_server`
-  - [ ] Validar `terraform fmt -check` e `terraform validate` via container `hashicorp/terraform:1.9`
-  - [ ] Atualizar `PENDENCIAS.md` + `DIARIO_DESENVOLVIMENTO.md` + commit + push
+- [x] **Sub-atividade 4 — Terraform Azure em `infra/terraform/`** (CONCLUÍDO)
+  - [x] `azurerm_resource_group`
+  - [x] `azurerm_container_registry`
+  - [x] `azurerm_service_plan`
+  - [x] `azurerm_linux_web_app`
+  - [x] `azurerm_key_vault`
+  - [x] `azurerm_storage_account`
+  - [x] `azurerm_application_insights` + Log Analytics
+  - [x] Variável `enable_managed_db` (padrão `false`, usando `external_database_url` via Key Vault)
+  - [x] Quando `true`, criar `azurerm_postgresql_flexible_server`
+  - [x] Validar `terraform fmt -check` e `terraform validate` via container `hashicorp/terraform:1.9` (`init -backend=false` OK, azurerm 4.81.0)
+  - [x] Atualizar `PENDENCIAS.md` + `DIARIO_DESENVOLVIMENTO.md` + commit + push
 
 - [ ] **Sub-atividade 5 — GitHub Actions + README.md**
   - [ ] `.github/workflows/ci.yml`
@@ -57,4 +57,4 @@ Checklist das sub-atividades da Fase 1. Atualizar a cada sub-atividade concluíd
 ---
 
 ## Próxima ação
-Iniciar Sub-atividade 4 — Terraform Azure em `infra/terraform/` (validate via container `hashicorp/terraform:1.9`).
+Iniciar Sub-atividade 5 — GitHub Actions + README.md (workflows `ci.yml`, `infra-apply.yml`, `infra-destroy.yml`, `deploy.yml`).

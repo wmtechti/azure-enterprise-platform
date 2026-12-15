@@ -48,3 +48,17 @@
 **Validação:** `npm run build` OK (via `node:22-alpine`: `tsc -b && vite build`, 83 módulos); `docker compose up --build -d` → `curl localhost:5000/health` = 200 `Healthy`, `localhost:5173/` e `/tickets` = 200; `docker compose down` OK.
 
 **Pendência:** Sub-atividade 4 — Terraform Azure em `infra/terraform/`.
+
+---
+
+## 2026-12-15 — Sub-atividade 4: Terraform Azure Concluída
+
+**Contexto:** Continuação Fase 1 — infra Azure declarativa em `infra/terraform/` (azurerm `~> 4.0`, Terraform `>= 1.9`).
+
+**O que foi feito:** `main.tf` (provider + backend azurerm parcial + RG + locals), `variables.tf`, `outputs.tf`, `keyvault.tf`, `storage.tf`, `monitoring.tf`, `app.tf`, `database.tf`, `terraform.tfvars.example`, `README.md`, `.gitignore` local e `.terraform.lock.hcl` (provider 4.81.0). Recursos: RG, ACR (Basic), Service Plan Linux B1, Linux Web App do backend com imagem do ACR (`ASPNETCORE_URLS`/`WEBSITES_PORT=8080`, `ConnectionStrings__DefaultConnection`), Key Vault, Storage + container `attachments`, Log Analytics (30d) + App Insights.
+
+**Decisões:** DB toggle `enable_managed_db=false` (padrão): `external_database_url` vai para o Key Vault (secret `external-database-url`) e chega ao app via referência `@Microsoft.KeyVault(...)` com managed identity system-assigned + access policies; `true` cria Flexible Server 16/B1ms e monta a connection string. ACR `admin_enabled=true` é caveat Fase 1 (o Web App custom-Docker exige credencial de registry) — TODO Fase 2: pull via managed identity e rotacionar. Firewall `0.0.0.0-0.0.0.0` + `public_network_access_enabled=true` só-dev (TODO Fase 2 restringir via VNet). Purge protection off para destroy fácil na Fase 1. `.terraform.lock.hcl` passa a ser commitado (decisão registrada: removeu-se a linha `**/.terraform.lock.hcl` do `.gitignore` raiz e adicionaram-se ignores de `*.tfvars`/overrides — antes ausentes, risco em repo público).
+
+**Validação:** `init -backend=false` OK (azurerm v4.81.0, lock file criado); `fmt -check` limpo; `validate` = `Success! The configuration is valid.` (após corrigir um ciclo real web_app ↔ access_policy via `depends_on`, removido — referência Key Vault resolve em runtime). Tudo via `hashicorp/terraform:1.9` com `-u $(id -u):$(id -g)` (mount gravável pelo usuário).
+
+**Próximo passo:** Sub-atividade 5 — GitHub Actions + README.md. Sem `apply` real nesta fase (sem credenciais/subscription — só validação local).

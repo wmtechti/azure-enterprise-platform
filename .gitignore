@@ -32,10 +32,17 @@ Thumbs.db
 .docker/
 
 # Terraform
+# Note: .terraform.lock.hcl is intentionally committed (provider reproducibility).
 **/.terraform/
 **/*.tfstate
 **/*.tfstate.*
-**/.terraform.lock.hcl
+*.tfvars
+*.tfvars.json
+!terraform.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
 
 # Logs
 *.log
