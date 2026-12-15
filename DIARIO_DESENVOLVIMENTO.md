@@ -35,3 +35,16 @@
 **Decisões:** Arquitetura limpa (Clean Architecture) com separação Core/Infrastructure/API. In-memory DB para testes. Seed de usuário admin padrão. Health check com NpgSql.
 
 **Próximo passo:** Iniciar Sub-atividade 3 — Frontend React + Docker Compose.
+---
+
+## 2026-12-15 — Sub-atividade 3: Frontend React + Docker Compose Concluída
+
+**Contexto:** Continuação Fase 1 — validar frontend e containerizar backend+frontend+Postgres localmente.
+
+**O que foi feito:** `frontend/` React+Vite+TS com shell mínima (rotas `/`, `/tickets`, `/login` placeholders, status via `VITE_API_BASE_URL/health`); `backend/Dockerfile` e `frontend/Dockerfile` multi-stage (frontend via nginx com SPA fallback); `docker-compose.yml` na raiz (db `postgres:16-alpine` + healthcheck, backend `:5000`, frontend `:5173`); `.dockerignore` raiz/backend/frontend; `.gitignore` corrigido (`bin/`, `obj/`).
+
+**Decisões:** `EnsureCreated()` no startup (sem migrations na Fase 1 — migrations na Fase 2) gated pelo healthcheck do db; `UseHttpsRedirection` só em Development (container é HTTP puro em Production, senão 307 quebra `/health`; Swagger some em Production — aceitável); compose usa `ConnectionStrings__DefaultConnection` (env `DATABASE_URL` sozinha não mapeia p/ `GetConnectionString`); `VITE_API_BASE_URL` é build-time (`http://localhost:5000`).
+
+**Validação:** `npm run build` OK (via `node:22-alpine`: `tsc -b && vite build`, 83 módulos); `docker compose up --build -d` → `curl localhost:5000/health` = 200 `Healthy`, `localhost:5173/` e `/tickets` = 200; `docker compose down` OK.
+
+**Pendência:** Sub-atividade 4 — Terraform Azure em `infra/terraform/`.

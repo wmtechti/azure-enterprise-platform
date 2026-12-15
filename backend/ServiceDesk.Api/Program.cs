@@ -108,7 +108,30 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.UseHttpsRedirection();
+// Only redirect in Development: in the Docker container the app is behind
+// plain HTTP (ASPNETCORE_ENVIRONMENT=Production), where UseHttpsRedirection
+// would 307 every request and break /health. TLS termination is the
+// reverse proxy's job in production (Fase 2+).
+if (app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
+
+// Fase 1 pragmatism: no EF migrations yet, so EnsureCreated() creates the
+// tables (idempotent) and applies HasData seeds at startup. Compose gates
+// this on the db healthcheck (pg_isready). Migrations arrive in Fase 2.
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<ServiceDeskDbContext>();
+    try
+    {
+        db.Database.EnsureCreated();
+    }
+    catch (Exception ex)
+    {
+        app.Logger.LogError(ex, "EnsureCreated failed -- database may not be ready yet");
+    }
+}
 
 app.UseAuthentication();
 app.UseAuthorization();

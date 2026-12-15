@@ -23,15 +23,15 @@ Checklist das sub-atividades da Fase 1. Atualizar a cada sub-atividade concluíd
   - [x] Validar `dotnet test` via container `mcr.microsoft.com/dotnet/sdk:8.0` (15 testes passando)
   - [x] Atualizar `PENDENCIAS.md` + `DIARIO_DESENVOLVIMENTO.md` + commit + push
 
-- [ ] **Sub-atividade 3 — Frontend React + Docker Compose**
-  - [ ] `frontend/` (React + Vite + TypeScript)
-  - [ ] `backend/Dockerfile` (multi-stage)
-  - [ ] `frontend/Dockerfile` (multi-stage)
-  - [ ] `docker-compose.yml` com PostgreSQL
-  - [ ] Subir `docker compose up --build -d`
-  - [ ] Testar `/health` (`200 OK`)
-  - [ ] `docker compose down`
-  - [ ] Atualizar `PENDENCIAS.md` + `DIARIO_DESENVOLVIMENTO.md` + commit + push
+- [x] **Sub-atividade 3 — Frontend React + Docker Compose** (CONCLUÍDO)
+  - [x] `frontend/` (React + Vite + TypeScript)
+  - [x] `backend/Dockerfile` (multi-stage)
+  - [x] `frontend/Dockerfile` (multi-stage)
+  - [x] `docker-compose.yml` com PostgreSQL
+  - [x] Subir `docker compose up --build -d`
+  - [x] Testar `/health` (`200 OK`)
+  - [x] `docker compose down`
+  - [x] Atualizar `PENDENCIAS.md` + `DIARIO_DESENVOLVIMENTO.md` + commit + push
 
 - [ ] **Sub-atividade 4 — Terraform Azure em `infra/terraform/`**
   - [ ] `azurerm_resource_group`
@@ -57,4 +57,4 @@ Checklist das sub-atividades da Fase 1. Atualizar a cada sub-atividade concluíd
 ---
 
 ## Próxima ação
-Iniciar Sub-atividade 3: Frontend React + Docker Compose
+Iniciar Sub-atividade 4 — Terraform Azure em `infra/terraform/` (validate via container `hashicorp/terraform:1.9`).

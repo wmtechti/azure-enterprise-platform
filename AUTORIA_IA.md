@@ -14,3 +14,12 @@ Este documento registra a autoria de Inteligência Artificial no desenvolvimento
 - **Ferramenta/IDE:** Claude Code CLI
 - **Conta:** wmaldonado (perfil nvidia-nvidia-nemotron-3-ultra-550b-a55b)
 - **Escopo:** Fase 1 completa — Scaffold & Governança (Sub-atividade 1): criação de `.gitignore`, `.env.example`, `AUTORIA_IA.md`, `PENDENCIAS.md`, `DIARIO_DESENVOLVIMENTO.md`. Inicialização do repositório público `wmtechti/azure-enterprise-platform`.
+
+---
+
+### Entrada 2 — 2026-12-15
+- **Agente:** Claude Code (via Claude Code, perfil omniroute-coding-free)
+- **Modelo:** auto/coding:free
+- **Ferramenta/IDE:** Claude Code CLI
+- **Conta:** wmaldonado (perfil omniroute-coding-free)
+- **Escopo:** Continuação Fase 1 — Sub-atividade 3 (Frontend React + Dockerfiles + docker-compose + smoke test) e checkpoint; Sub-atividades 4-5 seguem na sequência.

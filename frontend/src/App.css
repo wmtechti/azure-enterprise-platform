@@ -1,0 +1,11 @@
+.app-shell {
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+.app-shell header {
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
