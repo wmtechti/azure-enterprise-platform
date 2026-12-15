@@ -42,7 +42,7 @@ export default function App() {
           <footer className="app-footer">
             <span>
               Service Desk v1.0.0 · © 2026 wmaldonado ·{' '}
-              <a href="mailto:contato@wmaldonado.com">contato@wmaldonado.com</a> · {CLOUD_PLATFORM.stackSummary}
+              <a href="mailto:contato@maldonadopro.com">contato@maldonadopro.com</a> · {CLOUD_PLATFORM.stackSummary}
             </span>
             <a href={`${API_BASE}/swagger`} target="_blank" rel="noopener noreferrer">
               Swagger API ↗
