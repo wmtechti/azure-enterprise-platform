@@ -1,0 +1,69 @@
+version: "3.8"
+
+services:
+  backend:
+    image: ${SERVICEDESK_BACKEND_IMAGE:-servicedesk-backend:latest}
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: "http://+:8080"
+      ENABLE_SWAGGER: "true"
+      ConnectionStrings__DefaultConnection: "${SERVICEDESK_DB_CONN}"
+      Jwt__Secret: "${SERVICEDESK_JWT_SECRET}"
+      Jwt__Issuer: "ServiceDeskAPI"
+      Jwt__Audience: "ServiceDeskClient"
+      CORS_ALLOWED_ORIGINS: "https://servicedesk.maldonadopro.com"
+    networks:
+      - maldonadopronet
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+      update_config:
+        order: stop-first
+        failure_action: rollback
+        monitor: 20s
+      labels:
+        - "traefik.enable=true"
+        - "traefik.docker.network=maldonadopronet"
+        - "traefik.http.routers.servicedesk_api.rule=Host(`servicedesk.maldonadopro.com`) && (PathPrefix(`/api`) || PathPrefix(`/health`) || PathPrefix(`/swagger`))"
+        - "traefik.http.routers.servicedesk_api.entrypoints=websecure"
+        - "traefik.http.routers.servicedesk_api.tls.certresolver=letsencryptresolver"
+        - "traefik.http.routers.servicedesk_api.service=servicedesk_api"
+        - "traefik.http.routers.servicedesk_api.priority=200"
+        - "traefik.http.services.servicedesk_api.loadbalancer.server.port=8080"
+
+  frontend:
+    image: ${SERVICEDESK_FRONTEND_IMAGE:-servicedesk-frontend:latest}
+    networks:
+      - maldonadopronet
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 64M
+      update_config:
+        order: stop-first
+        failure_action: rollback
+        monitor: 20s
+      labels:
+        - "traefik.enable=true"
+        - "traefik.docker.network=maldonadopronet"
+        - "traefik.http.routers.servicedesk_web.rule=Host(`servicedesk.maldonadopro.com`)"
+        - "traefik.http.routers.servicedesk_web.entrypoints=websecure"
+        - "traefik.http.routers.servicedesk_web.tls.certresolver=letsencryptresolver"
+        - "traefik.http.routers.servicedesk_web.service=servicedesk_web"
+        - "traefik.http.routers.servicedesk_web.priority=100"
+        - "traefik.http.services.servicedesk_web.loadbalancer.server.port=80"
+
+networks:
+  maldonadopronet:
+    external: true
