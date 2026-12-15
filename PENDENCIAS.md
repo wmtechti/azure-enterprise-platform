@@ -1,6 +1,8 @@
-# PENDENCIAS.md — Fase 1: Azure Enterprise Platform
+# PENDENCIAS.md — Fase 1: Azure Enterprise Platform ✅ CONCLUÍDA
 
 Checklist das sub-atividades da Fase 1. Atualizar a cada sub-atividade concluída.
+
+**Status Fase 1: CONCLUÍDA** (Sub1–5). Nenhuma pendência técnica aberta da Fase 1. Primeiro `apply` real em Azure depende de bootstrap do state + GitHub Secrets/Variables (decisão/custo do Waldemar — ver `infra-docs/DECISOES-PENDENTES.md` e o `README.md` raiz).
 
 ## Sub-atividades
 
@@ -46,15 +48,15 @@ Checklist das sub-atividades da Fase 1. Atualizar a cada sub-atividade concluíd
   - [x] Validar `terraform fmt -check` e `terraform validate` via container `hashicorp/terraform:1.9` (`init -backend=false` OK, azurerm 4.81.0)
   - [x] Atualizar `PENDENCIAS.md` + `DIARIO_DESENVOLVIMENTO.md` + commit + push
 
-- [ ] **Sub-atividade 5 — GitHub Actions + README.md**
-  - [ ] `.github/workflows/ci.yml`
-  - [ ] `.github/workflows/infra-apply.yml`
-  - [ ] `.github/workflows/infra-destroy.yml`
-  - [ ] `.github/workflows/deploy.yml`
-  - [ ] `README.md` completo (Escopo e Contexto, diagrama Mermaid, instruções locais, lista exata dos GitHub Secrets)
-  - [ ] Commit + push `main` e verificar `gh run list` do `ci.yml`
+- [x] **Sub-atividade 5 — GitHub Actions + README.md** (CONCLUÍDO)
+  - [x] `.github/workflows/ci.yml`
+  - [x] `.github/workflows/infra-apply.yml`
+  - [x] `.github/workflows/infra-destroy.yml`
+  - [x] `.github/workflows/deploy.yml`
+  - [x] `README.md` completo (Escopo e Contexto, diagrama Mermaid, instruções locais, lista exata dos GitHub Secrets)
+  - [x] Commit + push `main` e verificar `gh run list` do `ci.yml`
 
 ---
 
 ## Próxima ação
-Iniciar Sub-atividade 5 — GitHub Actions + README.md (workflows `ci.yml`, `infra-apply.yml`, `infra-destroy.yml`, `deploy.yml`).
+Fase 1 concluída — nenhuma pendência técnica aberta. Próximos passos da Fase 2 listados no `README.md` raiz (primeiro apply real após bootstrap/secrets, migrations EF, Web App do frontend, restringir firewall, ACR via managed identity).

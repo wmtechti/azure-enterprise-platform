@@ -1,0 +1,88 @@
+name: Infra Destroy (Terraform)
+
+# Manual-only workflow. Destructive — requires typing "destroy" to proceed.
+#
+# Secrets used (see README "GitHub Secrets" for the exact list):
+#   AZURE_CREDENTIALS       - JSON from `az ad sp create-for-rbac --sdk-auth`
+#   AZURE_SUBSCRIPTION_ID   - target subscription
+#   EXTERNAL_DATABASE_URL   - used when enable_managed_db=false
+#   DB_ADMIN_PASSWORD       - used when enable_managed_db=true
+#
+# Variables used (non-secret): TFSTATE_RG, TFSTATE_STORAGE_ACCOUNT,
+# TFSTATE_CONTAINER, TFSTATE_KEY (see README / infra-apply.yml).
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "destroy" to confirm destroying ALL Azure resources managed by this Terraform'
+        type: string
+        required: true
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infra-destroy
+  cancel-in-progress: false
+
+jobs:
+  terraform:
+    name: Terraform destroy
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production
+    env:
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      TF_VAR_subscription_id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      TF_VAR_external_database_url: ${{ secrets.EXTERNAL_DATABASE_URL }}
+      TF_VAR_db_admin_password: ${{ secrets.DB_ADMIN_PASSWORD }}
+      WORKING_DIR: infra/terraform
+    steps:
+      - name: Guard — require explicit confirmation
+        if: ${{ inputs.confirm != 'destroy' }}
+        run: |
+          echo "::error::Refusing to run: type exactly destroy in the confirm input to proceed."
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Azure login (service principal)
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Terraform init (remote state)
+        working-directory: ${{ env.WORKING_DIR }}
+        run: |
+          terraform init -input=false \
+            -backend-config="resource_group_name=${{ vars.TFSTATE_RG }}" \
+            -backend-config="storage_account_name=${{ vars.TFSTATE_STORAGE_ACCOUNT }}" \
+            -backend-config="container_name=${{ vars.TFSTATE_CONTAINER }}" \
+            -backend-config="key=${{ vars.TFSTATE_KEY }}"
+
+      - name: Terraform validate
+        working-directory: ${{ env.WORKING_DIR }}
+        run: terraform validate
+
+      - name: Terraform plan (destroy)
+        working-directory: ${{ env.WORKING_DIR }}
+        run: terraform plan -destroy -input=false -out=tfplan
+
+      - name: Upload destroy plan artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tfplan-destroy
+          path: infra/terraform/tfplan
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Terraform apply (destroy)
+        working-directory: ${{ env.WORKING_DIR }}
+        run: terraform apply -input=false tfplan

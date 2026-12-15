@@ -62,3 +62,15 @@
 **Validação:** `init -backend=false` OK (azurerm v4.81.0, lock file criado); `fmt -check` limpo; `validate` = `Success! The configuration is valid.` (após corrigir um ciclo real web_app ↔ access_policy via `depends_on`, removido — referência Key Vault resolve em runtime). Tudo via `hashicorp/terraform:1.9` com `-u $(id -u):$(id -g)` (mount gravável pelo usuário).
 
 **Próximo passo:** Sub-atividade 5 — GitHub Actions + README.md. Sem `apply` real nesta fase (sem credenciais/subscription — só validação local).
+
+---
+
+## 2026-12-15 — Sub-atividade 5: GitHub Actions + README.md Concluída (Fase 1 fechada)
+
+**Contexto:** Última sub-atividade da Fase 1 — CI/CD e documentação raiz, sem nenhum apply/deploy real em Azure.
+
+**O que foi feito:** `.github/workflows/ci.yml` (backend `dotnet test`, frontend `npm ci`+build, build das 2 imagens sem push, `terraform fmt/init -backend=false/validate`), `infra-apply.yml` (manual, plan sempre, apply só com input, backend parcial via vars `TFSTATE_*`), `infra-destroy.yml` (manual, exige digitar `destroy`), `deploy.yml` (manual/tag `v*`: push das imagens ao ACR, `az webapp config container set` no backend + restart + smoke `/health`; frontend só push — sem Web App na Fase 1) e `README.md` raiz completo (Escopo e Contexto, Mermaid, run local, infra/bootstrap, lista exata de GitHub Secrets/Variables conferida por grep contra os workflows).
+
+**Decisões:** secrets só nos workflows manuais (CI sem credencial Azure); tfstate via GitHub Variables não-secretas; lint do frontend fora do CI gate na Fase 1.
+
+**Pendências:** nenhuma técnica da Fase 1 — primeiro apply real depende de bootstrap Azure + secrets (decisão/custo do Waldemar, registrada em `DECISOES-PENDENTES.md`). Próximos passos Fase 2 no README raiz.

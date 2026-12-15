@@ -1,0 +1,121 @@
+name: Deploy (Azure App Service)
+
+# Builds backend + frontend images, pushes both to Azure Container Registry
+# (ACR), and points the backend Linux Web App at the new backend image.
+#
+# Fase 1 scope: only the backend has an Azure Web App (see infra/terraform).
+# The frontend image is pushed to ACR as well, ready for Fase 2 — there is
+# intentionally NO frontend webapp deploy step here yet.
+#
+# Variables used (non-secret, see README "GitHub Secrets"):
+#   ACR_LOGIN_SERVER     e.g. acrazureenterprise.azurecr.io
+#   AZURE_RESOURCE_GROUP e.g. rg-azure-enterprise-platform
+#   AZURE_WEBAPP_NAME    e.g. app-servicedesk-backend
+#
+# Secrets used:
+#   AZURE_CREDENTIALS  JSON from `az ad sp create-for-rbac --sdk-auth`
+#   ACR_USERNAME / ACR_PASSWORD  ACR admin credentials
+#     (`az acr credential show --name <acr-name>`) — admin_enabled=true in Fase 1.
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Image tag to build/push (default: latest)"
+        type: string
+        required: true
+        default: "latest"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build, push to ACR and deploy backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    env:
+      ACR_LOGIN_SERVER: ${{ vars.ACR_LOGIN_SERVER }}
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_WEBAPP_NAME: ${{ vars.AZURE_WEBAPP_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # workflow_dispatch carries inputs.image_tag; a tag push has no inputs,
+      # so fall back to the tag name (e.g. v0.1.0).
+      - name: Resolve image tag
+        id: tag
+        run: |
+          TAG="${{ inputs.image_tag || github.ref_name }}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "Image tag: ${TAG}"
+          echo "BACKEND_IMAGE=${ACR_LOGIN_SERVER}/servicedesk-backend:${TAG}" >> "$GITHUB_ENV"
+          echo "FRONTEND_IMAGE=${ACR_LOGIN_SERVER}/servicedesk-frontend:${TAG}" >> "$GITHUB_ENV"
+
+      - name: Setup Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Azure login (service principal)
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Login to ACR
+        uses: azure/docker-login@v1
+        with:
+          login-server: ${{ vars.ACR_LOGIN_SERVER }}
+          username: ${{ secrets.ACR_USERNAME }}
+          password: ${{ secrets.ACR_PASSWORD }}
+
+      - name: Build and push backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          file: ./backend/Dockerfile
+          push: true
+          tags: ${{ env.BACKEND_IMAGE }}
+
+      # Frontend image pushed to ACR for Fase 2 (no Web App for it in Fase 1).
+      - name: Build and push frontend image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          file: ./frontend/Dockerfile
+          push: true
+          tags: ${{ env.FRONTEND_IMAGE }}
+
+      - name: Point backend Web App at the new image
+        run: |
+          az webapp config container set \
+            --name "${AZURE_WEBAPP_NAME}" \
+            --resource-group "${AZURE_RESOURCE_GROUP}" \
+            --docker-custom-image-name "${BACKEND_IMAGE}" \
+            --docker-registry-server-url "https://${ACR_LOGIN_SERVER}" \
+            --docker-registry-server-user "${{ secrets.ACR_USERNAME }}" \
+            --docker-registry-server-password "${{ secrets.ACR_PASSWORD }}"
+
+      - name: Restart backend Web App
+        run: az webapp restart --name "${AZURE_WEBAPP_NAME}" --resource-group "${AZURE_RESOURCE_GROUP}"
+
+      - name: Smoke test /health
+        run: |
+          URL="https://${AZURE_WEBAPP_NAME}.azurewebsites.net/health"
+          echo "Polling ${URL} (up to ~2 min)..."
+          for i in $(seq 1 12); do
+            if curl -sf "${URL}" > /dev/null; then
+              echo "/health OK on attempt ${i}"
+              exit 0
+            fi
+            echo "attempt ${i}: not ready yet"
+            sleep 10
+          done
+          echo "::error::/health did not return 200 after ~2 minutes: ${URL}"
+          exit 1
