@@ -60,3 +60,15 @@ Checklist das sub-atividades da Fase 1. Atualizar a cada sub-atividade concluíd
 
 ## Próxima ação
 Fase 1 concluída — nenhuma pendência técnica aberta. Próximos passos da Fase 2 listados no `README.md` raiz (primeiro apply real após bootstrap/secrets, migrations EF, Web App do frontend, restringir firewall, ACR via managed identity).
+
+---
+
+## Pós-Fase 1 — CORS + Frontend Service Desk completo (2026-12-15) ✅ CONCLUÍDO
+
+- [x] **CORS no backend** (`Program.cs`): policy `ServiceDeskCors` com `AddCors`/`UseCors` antes de `UseAuthentication`/`UseAuthorization`; origens padrão `http://localhost:5173` + `http://localhost:3000`, extras via env `CORS_ALLOWED_ORIGINS` (vírgula, `*` só demo local); `docker-compose.yml` + `.env.example` atualizados; `dotnet test` OK (15/15, container `mcr.microsoft.com/dotnet/sdk:8.0`)
+- [x] **Frontend completo** (`frontend/src/`): rotas `/` (painel), `/login` (login/criar conta JWT), `/tickets` (protegida) — header com badge `/health`, usuário logado e Sair; cards de resumo (`/api/tickets/stats`), busca + filtro por status, novo chamado (modal), detalhes/histórico, alteração de status/prioridade e exclusão (Admin); tipos espelhando os DTOs reais (enums numéricos 1–4, camelCase); `npm run build` OK (94 módulos)
+- [x] **Bug pré-existente corrigido:** hash BCrypt do admin seed (`admin@servicedesk.local` / `Admin@123`) não correspondia à senha documentada (login 401) — seed corrigido em `ServiceDeskDbContext.cs` (atenção: DB já existente via `EnsureCreated` não reaplica `HasData`; volume local foi recriado)
+- [x] **Validação E2E** (`docker compose up --build -d`, stack **deixado rodando**): `curl -H "Origin: http://localhost:5173" :5000/health` → `200` + `Access-Control-Allow-Origin`; preflight `OPTIONS` → `204`; `GET :5173/`, `/tickets`, `/login` → `200`; fluxo register → login → `POST/PUT/GET /api/tickets` + `/stats` OK; DELETE `403` (User) / `204` (Admin); login inválido/sem token → `401`
+
+### Próxima ação
+Stack local rodando em `http://localhost:5173` (API `:5000`) para teste manual/prints. Pendências restantes seguem as da Fase 2 no `README.md` raiz (apply real em Azure após bootstrap/secrets, migrations EF, Web App do frontend).

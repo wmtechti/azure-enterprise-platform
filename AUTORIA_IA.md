@@ -23,3 +23,12 @@ Este documento registra a autoria de Inteligência Artificial no desenvolvimento
 - **Ferramenta/IDE:** Claude Code CLI
 - **Conta:** wmaldonado (perfil omniroute-coding-free)
 - **Escopo:** Continuação Fase 1 — Sub-atividade 3 (Frontend React + Dockerfiles + docker-compose + smoke test) e checkpoint; Sub-atividades 4-5 seguem na sequência.
+
+---
+
+### Entrada 3 — 2026-12-15
+- **Agente:** Claude Code (via Claude Code, perfil omniroute-coding-free)
+- **Modelo:** auto/coding:free
+- **Ferramenta/IDE:** Claude Code CLI
+- **Conta:** wmaldonado (perfil omniroute-coding-free)
+- **Escopo:** Pós-Fase 1 — CORS no backend (`Program.cs`: policy `ServiceDeskCors`, `CORS_ALLOWED_ORIGINS`), frontend Service Desk completo em `frontend/src/` (auth JWT, painel, chamados CRUD/histórico, tema claro/escuro), correção do hash BCrypt do admin seed, validação E2E com Docker Compose e atualização de `PENDENCIAS.md`/`DIARIO_DESENVOLVIMENTO.md`.

@@ -14,6 +14,33 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 
+// CORS — the SPA (Vite dev server on :5173, or the nginx-served build in
+// Docker) is a different origin from this API (:5000), so without this every
+// browser call is blocked. Origins come from CORS_ALLOWED_ORIGINS
+// (comma-separated) / Cors:AllowedOrigins; the local dev origins are always
+// allowed. Set CORS_ALLOWED_ORIGINS="*" only for local demo — never in prod,
+// where the real frontend origin(s) must be listed explicitly.
+var corsOrigins = new List<string> { "http://localhost:5173", "http://localhost:3000" };
+var corsConfig = builder.Configuration["CORS_ALLOWED_ORIGINS"]
+    ?? builder.Configuration["Cors:AllowedOrigins"];
+if (!string.IsNullOrWhiteSpace(corsConfig))
+{
+    corsOrigins.AddRange(corsConfig.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+}
+var allowAnyOrigin = corsOrigins.Contains("*");
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("ServiceDeskCors", policy =>
+    {
+        if (allowAnyOrigin)
+            policy.AllowAnyOrigin();
+        else
+            policy.WithOrigins(corsOrigins.Distinct().ToArray());
+        policy.AllowAnyHeader().AllowAnyMethod();
+    });
+});
+
 // Swagger/OpenAPI
 builder.Services.AddSwaggerGen(c =>
 {
@@ -132,6 +159,10 @@ using (var scope = app.Services.CreateScope())
         app.Logger.LogError(ex, "EnsureCreated failed -- database may not be ready yet");
     }
 }
+
+// CORS must run before auth so preflight (OPTIONS) requests from the SPA
+// are answered without requiring a JWT.
+app.UseCors("ServiceDeskCors");
 
 app.UseAuthentication();
 app.UseAuthorization();

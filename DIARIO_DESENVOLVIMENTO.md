@@ -74,3 +74,15 @@
 **Decisões:** secrets só nos workflows manuais (CI sem credencial Azure); tfstate via GitHub Variables não-secretas; lint do frontend fora do CI gate na Fase 1.
 
 **Pendências:** nenhuma técnica da Fase 1 — primeiro apply real depende de bootstrap Azure + secrets (decisão/custo do Waldemar, registrada em `DECISOES-PENDENTES.md`). Próximos passos Fase 2 no README raiz.
+
+---
+
+## 2026-12-15 — Pós-Fase 1: CORS + Frontend Service Desk completo
+
+**Contexto:** O backend não tinha CORS (a SPA em `:5173`/`:3000` era bloqueada pelo navegador) e o frontend era só placeholder de rotas. Pedido: corrigir o CORS e entregar uma interface Service Desk completa, conectada à API real, apresentável para portfólio/prints.
+
+**O que foi feito:** CORS no `Program.cs` (policy `ServiceDeskCors`, `UseCors` antes da auth; origens `:5173`/`:3000` + env `CORS_ALLOWED_ORIGINS`, `*` só demo) e compose/`.env.example` alinhados; frontend refeito (tipos da API real — enums numéricos 1–4 e camelCase pois não há `JsonStringEnumConverter` —, `services/api.ts` com token no `localStorage`, `AuthContext` com revalidação em `/api/auth/me`, header com badge `/health` saudável, Login/Criar Conta, Painel com stats, Chamados com busca/filtro/modal de novo chamado/detalhes com histórico e troca de status/prioridade, delete só Admin). Corrigido também o hash do admin seed, que não batia com `Admin@123`.
+
+**Validação:** `dotnet test` 15/15 (container SDK 8.0); `npm run build` limpo; `docker compose up --build -d` com `/health` 200 + `Access-Control-Allow-Origin`, preflight 204, `:5173` 200 nas 3 rotas e fluxo register→login→POST/PUT/GET tickets→stats (DELETE 403 User/204 Admin). Stack deixado rodando para teste manual.
+
+**Pendências:** nenhuma nesta frente — Fase 2 (apply Azure, migrations EF) segue no `README.md`.

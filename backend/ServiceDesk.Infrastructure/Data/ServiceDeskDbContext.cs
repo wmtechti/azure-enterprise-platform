@@ -78,7 +78,9 @@ public class ServiceDeskDbContext : DbContext
                 Id = Guid.Parse("11111111-1111-1111-1111-111111111111"),
                 Email = "admin@servicedesk.local",
                 FullName = "System Administrator",
-                PasswordHash = "$2a$11$8K1p/a0dURXAm7QiTRqUBuTOhzHPW2pyKJ4eLGb5dR8gL6n7kYhHa", // "Admin@123"
+                // Hash BCrypt (cost 11) de "Admin@123" — o hash anterior nao
+                // correspondia a essa senha (login do admin dava 401).
+                PasswordHash = "$2a$11$4BaP9GMuR2llz08R22JoBuhwNz4DvbJYc/YSfRKLLIPMvfDMcLMiq",
                 Role = "Admin",
                 IsActive = true,
                 CreatedAt = DateTime.UtcNow
