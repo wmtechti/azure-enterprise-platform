@@ -4,6 +4,7 @@ import Header from './components/Header';
 import Sidebar from './components/Sidebar';
 import DashboardPage from './pages/DashboardPage';
 import TicketsPage from './pages/TicketsPage';
+import ArchitecturePage from './pages/ArchitecturePage';
 import LoginPage from './pages/LoginPage';
 import { useAuth } from './context/AuthContext';
 import { CLOUD_PLATFORM } from './config/cloud';
@@ -29,6 +30,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/architecture" element={<ArchitecturePage />} />
             <Route
               path="/tickets"
               element={

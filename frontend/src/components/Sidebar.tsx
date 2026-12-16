@@ -53,6 +53,13 @@ export default function Sidebar() {
       </Link>
 
       <div className="sidebar-label">Referência</div>
+      <Link
+        to="/architecture"
+        className={location.pathname.startsWith('/architecture') ? 'nav-item active' : 'nav-item'}
+      >
+        Arquitetura &amp; Bastidores
+        <span className="nav-badge">Cloud</span>
+      </Link>
       <a
         href={`${API_BASE}/swagger`}
         target="_blank"
