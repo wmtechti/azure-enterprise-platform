@@ -53,6 +53,56 @@ export default function ArchitecturePage() {
     },
   ];
 
+  const costScenarios = [
+    {
+      scenario: 'Demo / Portfólio (VPS Swarm)',
+      flag: 'Container DB',
+      compute: 'Docker Swarm + Traefik',
+      database: 'PostgreSQL 16 (container)',
+      cost: '~$0 extra / mês',
+      bestFor: 'Demos ao vivo, entrevistas e validação funcional',
+    },
+    {
+      scenario: 'Cloud Econômico (Dev / Homolog)',
+      flag: 'enable_managed_db = false',
+      compute: 'Container Apps / Fargate / Cloud Run',
+      database: 'PostgreSQL em container',
+      cost: '~$15 – $30 / mês',
+      bestFor: 'Ambientes de teste com escala sob demanda (scale-to-zero)',
+    },
+    {
+      scenario: 'Cloud Produção (Enterprise)',
+      flag: 'enable_managed_db = true',
+      compute: 'Compute gerenciado + Autoscaling',
+      database: 'Flexible Server / RDS / Cloud SQL',
+      cost: '~$65 – $120 / mês',
+      bestFor: 'Produção com backups automáticos, SSL e alta disponibilidade',
+    },
+  ];
+
+  const roiCards = [
+    {
+      title: 'Zero Vendor Lock-in',
+      value: '3 Nuvens + VPS',
+      desc: 'Mesma imagem Docker e mesma API .NET 8 rodando em Azure, AWS, GCP ou Swarm sem reescrever código.',
+    },
+    {
+      title: 'Economia FinOps em Demo/Dev',
+      value: 'até 80%',
+      desc: 'Alternando enable_managed_db=false, elimina-se o custo fixo de banco gerenciado fora de produção.',
+    },
+    {
+      title: 'Velocidade de Entrega (AI-SDD)',
+      value: 'Fases curtas',
+      desc: 'Especificação por fases + validação automática (xUnit, Vite, Terraform) reduzem semanas para horas.',
+    },
+    {
+      title: 'Segurança por Padrão',
+      value: 'Zero segredos',
+      desc: 'Credenciais isoladas em Key Vault / Secrets Manager / Secret Manager + autenticação JWT Bearer.',
+    },
+  ];
+
   const aiPillars = [
     {
       title: '1. Engenharia Orientada a Especificação (AI-SDD)',
@@ -254,6 +304,57 @@ export default function ArchitecturePage() {
           <strong>FinOps (enable_managed_db):</strong> quando <code>false</code>, sobe PostgreSQL em container de baixo
           custo para demonstrações; quando <code>true</code>, provisiona banco gerenciado (Flexible Server / RDS / Cloud
           SQL) com backups e alta disponibilidade.
+        </div>
+      </section>
+
+      <section className="arch-section">
+        <h2 className="section-heading">Painel de Custo / Benefício &amp; FinOps</h2>
+        <p className="section-sub">
+          Comparativo de custo estimado mensal por cenário e retorno técnico/financeiro da arquitetura Multi-Cloud.
+        </p>
+        <div className="arch-grid-4">
+          {roiCards.map((rc) => (
+            <article key={rc.title} className="ws-card">
+              <div className="ws-card-stripe stat-stripe-accent" />
+              <div className="ws-card-body">
+                <div className="stat-label">{rc.title}</div>
+                <div className="arch-roi-val">{rc.value}</div>
+                <p className="arch-desc">{rc.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="table-wrap">
+          <table className="tickets-table">
+            <thead>
+              <tr>
+                <th>Cenário</th>
+                <th>Flag FinOps</th>
+                <th>Compute</th>
+                <th>Banco de Dados</th>
+                <th>Custo Estimado</th>
+                <th>Indicação</th>
+              </tr>
+            </thead>
+            <tbody>
+              {costScenarios.map((cs) => (
+                <tr key={cs.scenario}>
+                  <td>
+                    <strong>{cs.scenario}</strong>
+                  </td>
+                  <td>
+                    <code>{cs.flag}</code>
+                  </td>
+                  <td>{cs.compute}</td>
+                  <td>{cs.database}</td>
+                  <td>
+                    <strong style={{ color: '#3fb950' }}>{cs.cost}</strong>
+                  </td>
+                  <td>{cs.bestFor}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 

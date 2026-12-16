@@ -1179,3 +1179,4 @@
 }
 .arch-repo-link { text-decoration: none; color: inherit; transition: border-color .15s ease, transform .15s ease; }
 .arch-repo-link:hover { border-color: #a371f7; transform: translateY(-1px); }
+.arch-roi-val { font-size: 20px; font-weight: 700; color: #3fb950; margin: 4px 0; font-family: var(--mono); }
